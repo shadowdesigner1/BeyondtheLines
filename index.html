@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>هوية beyond the lines · عرض احترافي</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #111;
+            --primary-gray: #2a2a2a;
+            --accent: #0066cc;
+            --bg-light: #f5f3f0;
+            --text-dark: #1e1e1e;
+            --border-radius-main: 45px 8px 45px 8px;
+            --border-radius-alt: 70px 12px 70px 12px;
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== خلفية بخطوط هندسية متحركة ===== */
+        .geometric-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            overflow: hidden;
+        }
+
+        .thick-lines-horizontal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+        .thick-lines-horizontal span {
+            display: block;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gray);
+            opacity: 0.2;
+            transform: scaleX(0.8);
+            animation: slideHorizontal 12s infinite alternate ease-in-out;
+        }
+
+        .thick-lines-vertical {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+        }
+        .thick-lines-vertical span {
+            display: block;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-gray);
+            opacity: 0.15;
+            transform: scaleY(0.8);
+            animation: slideVertical 14s infinite alternate ease-in-out;
+        }
+
+        .diagonal-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, 
+                transparent, 
+                transparent 80px, 
+                rgba(0,102,204,0.08) 80px, 
+                rgba(0,102,204,0.08) 86px);
+            animation: diagonalMove 20s linear infinite;
+        }
+
+        @keyframes slideHorizontal {
+            0% { transform: translateX(-20%) scaleX(0.8); opacity: 0.15; }
+            100% { transform: translateX(20%) scaleX(1); opacity: 0.25; }
+        }
+        @keyframes slideVertical {
+            0% { transform: translateY(-20%) scaleY(0.8); opacity: 0.1; }
+            100% { transform: translateY(20%) scaleY(1); opacity: 0.2; }
+        }
+        @keyframes diagonalMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+
+        /* علامة مائية خفيفة */
+        .watermark-logo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            background-image: url('logo.png');
+            background-repeat: repeat;
+            background-size: 150px auto;
+            filter: grayscale(100%);
+        }
+
+        /* الحاوية الرئيسية */
+        .main-content {
+            position: relative;
+            z-index: 20;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 4%;
+        }
+
+        /* ===== أقسام عامة ===== */
+        section {
+            margin-bottom: 60px;
+            position: relative;
+            border-radius: var(--border-radius-main);
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.2);
+            padding: 40px 30px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        section:hover {
+            box-shadow: 0 20px 40px -12px rgba(0,102,204,0.25);
+            border-color: rgba(0,102,204,0.2);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .section-divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gray), var(--primary-gray), transparent);
+            margin: 30px 0;
+            position: relative;
+        }
+        .section-divider::before {
+            content: "◈";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-light);
+            color: var(--primary-gray);
+            padding: 0 30px;
+            font-size: 22px;
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #111, #333);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        h2 i {
+            color: var(--accent);
+            margin-left: 12px;
+            -webkit-text-fill-color: initial;
+            transition: var(--transition);
+        }
+        h2:hover i {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* ===== القسم الأول : Primary logo (غير مضيء) ===== */
+        .primary-logo-section {
+            background-color: #faf5ed;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: var(--border-radius-alt);
+            border: 2px solid #e0d7cc;
+        }
+        .logo-display {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .logo-display img {
+            width: 100%;
+            height: auto;
+            transition: none;
+            filter: none;
+            display: block;
+        }
+
+        /* ===== قسم الفلسفة ===== */
+        .philosophy-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 35px;
+            background: rgba(255,255,255,0.95);
+        }
+        .philosophy-logo {
+            flex: 1 1 220px;
+            text-align: center;
+        }
+        .philosophy-logo img {
+            max-width: 250px;
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.25);
+            border: 3px solid white;
+            transition: var(--transition);
+        }
+        .philosophy-logo img:hover {
+            transform: scale(1.02) rotate(0.5deg);
+            box-shadow: 0 25px 35px -10px var(--accent);
+        }
+        .philosophy-text {
+            flex: 3 1 420px;
+            background: rgba(240, 248, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 35px;
+            border-radius: var(--border-radius-main);
+            border-right: 8px solid var(--accent);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        .philosophy-text p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #1e2a3a;
+            margin-bottom: 18px;
+        }
+
+        /* ===== نقاط القوة ===== */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .strength-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(4px);
+            padding: 25px 20px;
+            border-radius: 30px 6px 30px 6px;
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.15);
+            border: 1px solid rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+        .strength-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 15px 30px -8px rgba(0,102,204,0.3);
+        }
+        .strength-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .strength-card h3 i {
+            color: var(--accent);
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+        .strength-card:hover h3 i {
+            transform: scale(1.15) rotate(3deg);
+        }
+
+        /* ===== لوحة الألوان ===== */
+        .palette-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin: 35px 0;
+        }
+        .color-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px -3px rgba(0,0,0,0.4);
+            transition: var(--transition);
+            border: 4px solid white;
+            outline: 1px solid #ccc;
+        }
+        .color-circle:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 20px 30px -5px var(--accent);
+        }
+        .color-circle.black1 { background: #111; }
+        .color-circle.black2 { background: #2a2a2a; }
+        .color-circle.black3 { background: #444; }
+        .color-circle.black4 { background: #666; }
+        .color-circle.black5 { background: #888; }
+        .color-note {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 25px;
+        }
+        .color-note span {
+            background: var(--primary-dark);
+            color: white;
+            padding: 6px 30px;
+            border-radius: 50px;
+            box-shadow: 0 0 15px var(--accent);
+            display: inline-block;
+        }
+
+        /* ===== قسم الموك اب: صور بدون أي مسميات ===== */
+        .mockup-showcase {
+            background-color: #ffffff;
+            padding: 45px 30px;
+            border-radius: var(--border-radius-alt);
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .mockup-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        @media (max-width: 550px) {
+            .mockup-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        /* إطار الصورة فقط (بدون كرت وبدون caption) */
+        .mockup-frame {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            transform: none;
+            transition: var(--transition);
+        }
+
+        .mockup-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            transition: var(--transition);
+            box-shadow: 0 8px 18px -6px rgba(0,0,0,0.2);
+        }
+
+        .mockup-frame:hover img {
+            transform: scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 18px 30px -8px var(--accent);
+        }
+
+        /* ===== الفوتر الأسود ===== */
+        footer {
+            background: #000000;
+            color: #ffffff;
+            padding: 50px 35px;
+            border-radius: var(--border-radius-alt);
+            margin-top: 80px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            border: 1px solid #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px);
+            pointer-events: none;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+        .footer-logo img {
+            max-width: 80px;
+            border-radius: 20px;
+            background: white;
+            padding: 8px;
+            box-shadow: 0 0 20px var(--accent);
+            transition: var(--transition);
+        }
+        .footer-logo img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        .footer-info {
+            font-size: 1.1rem;
+            line-height: 2;
+            z-index: 2;
+        }
+        .footer-info i {
+            color: var(--accent);
+            margin-left: 12px;
+            width: 24px;
+            font-size: 1.2rem;
+        }
+        .footer-info p {
+            margin-bottom: 8px;
+        }
+
+        .footer-btn a {
+            display: inline-block;
+            background: white;
+            color: black;
+            padding: 15px 35px;
+            border-radius: 50px 8px 50px 8px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent);
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 15px var(--accent);
+            z-index: 2;
+            position: relative;
+        }
+        .footer-btn a:hover {
+            background: var(--accent);
+            color: white;
+            border-color: white;
+            transform: scale(1.05);
+        }
+
+        /* أنيميشن ميز */
+        .special-animation {
+            animation: meezPro 3s infinite ease-in-out;
+            display: inline-block;
+        }
+        @keyframes meezPro {
+            0% { text-shadow: 0 0 0 var(--accent); }
+            50% { text-shadow: 0 0 8px var(--accent), 0 0 15px var(--accent); transform: scale(1.01); }
+            100% { text-shadow: 0 0 0 var(--accent); }
+        }
+
+        /* fallback */
+        .fallback-img {
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            min-height: 150px;
+            border-radius: 18px;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .ltr {
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* تحسينات الجوال */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+            .primary-logo-section {
+                padding: 30px 15px;
+            }
+            .philosophy-text p {
+                font-size: 1rem;
+            }
+            .strength-grid {
+                gap: 15px;
+            }
+            .strength-card h3 {
+                font-size: 1.3rem;
+            }
+            .color-circle {
+                width: 90px;
+                height: 90px;
+            }
+            .footer-logo {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-info p {
+                font-size: 0.95rem;
+            }
+            .footer-btn a {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 25px 15px;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .palette-container {
+                gap: 12px;
+            }
+            .color-circle {
+                width: 70px;
+                height: 70px;
+                border-width: 3px;
+            }
+            .color-note {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="geometric-background">
+        <div class="thick-lines-horizontal">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="thick-lines-vertical">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="diagonal-lines"></div>
+    </div>
+    <div class="watermark-logo"></div>
+
+    <div class="main-content">
+        <!-- القسم 1: الشعار الرئيسي (غير مضيء) -->
+        <section class="primary-logo-section">
+            <h2 class="special-animation"><i class="fas fa-crown"></i> Primary Logo</h2>
+            <div class="logo-display">
+                <img src="logo.png" alt="شعار Beyond the Lines" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="fallback-img" style="display: none; min-height: 220px;">logo.png</div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- القسم 2: فلسفة الشعار -->
+        <section class="philosophy-section">
+            <div class="philosophy-logo">
+                <img src="logo.png" alt="شعار" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="fallback-img" style="display: none;">logo.png</div>
+            </div>
+            <div class="philosophy-text">
+                <p><strong>فلسفة الشعار</strong> تعتمد على فكرة تجاوز الحدود المرئية واكتشاف ما وراء المألوف.</p>
+                <p>الخطوط العمودية المتكررة تمثل القيود، الأنظمة، أو الإطار التقليدي الذي يحيط بالأفكار والواقع، بينما التكوين الداخلي للحرف يعبر عن القوة الكامنة التي تنكسر من داخل هذه القيود لتصنع هوية مختلفة.</p>
+                <p>وجود الفراغات بين الخطوط ليس مجرد عنصر جمالي، بل يرمز إلى أن الحقيقة لا تُرى دائمًا بشكل مباشر، بل تُفهم من خلال ما بين التفاصيل — تمامًا كما يشير الاسم <strong>“Beyond the Lines / ما وراء الخطوط”</strong> إلى رؤية أعمق من السطح.</p>
+                <p>الشعار يوصل رسالة أن الإبداع الحقيقي لا يولد من اتباع المسارات المرسومة، بل من الجرأة على إعادة تشكيلها وكشف ما خلفها. إنه تعبير بصري عن الابتكار، الحرية الفكرية، والقدرة على تحويل القيود إلى فرص.</p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- القسم 3: نقاط القوة -->
+        <section>
+            <h2><i class="fas fa-bolt"></i> نقاط القوة في الشعار</h2>
+            <div class="strength-grid">
+                <div class="strength-card"><h3><i class="fas fa-lightbulb"></i> فكرة عميقة</h3><p>Concept قوي: لا يعتمد على شكل جمالي فقط، بل يحمل رسالة واضحة عن تجاوز الحدود.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-eye"></i> هوية مميزة</h3><p>سهلة التذكر بفضل الخطوط المتكررة والتكوين الداخلي الفريد.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-balance-scale"></i> توازن</h3><p>بين البساطة والتعقيد – بسيط من النظرة الأولى لكنه يحمل تفاصيل ذكية.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-mobile-alt"></i> قابلية تطبيق</h3><p>عالية (Versatility) على خلفيات مختلفة، في الطباعة والديجيتال.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-microchip"></i> حداثة</h3><p>الخطوط الهندسية تعطي طابعًا عصريًا يناسب الشركات الإبداعية والتقنية.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-link"></i> ترابط قوي</h3><p>بين الرمز والنص “Beyond the Lines” يدعم الرسالة.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-film"></i> قابلية للأنيميشن</h3><p>الخطوط تمنح فرصًا ممتازة للحركة في الهوية المتحركة.</p></div>
+                <div class="strength-card"><h3><i class="fas fa-shield-alt"></i> احتراف وثقة</h3><p>التكوين الهندسي المنظم يعطي انطباعًا بالثبات والدقة.</p></div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- القسم 4: لوحة الألوان -->
+        <section>
+            <h2><i class="fas fa-palette"></i> Color Palette</h2>
+            <div class="palette-container">
+                <div class="color-circle black1" title="#111"></div>
+                <div class="color-circle black2" title="#2a2a2a"></div>
+                <div class="color-circle black3" title="#444"></div>
+                <div class="color-circle black4" title="#666"></div>
+                <div class="color-circle black5" title="#888"></div>
+            </div>
+            <div class="color-note"><span>لماذا الأسود؟</span></div>
+            <p style="text-align: center; max-width: 750px; margin: 25px auto 0; font-size: 1.1rem;">الأسود يعبر عن القوة، الغموض، والعمق. إنه الخلفية التي تبرز التفاصيل الدقيقة للشعار، ويرمز إلى الحدود التي نعيد تشكيلها. درجاته المختلفة تمثل طبقات الرؤية ما وراء المألوف.</p>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- القسم 5: الموك اب (صور فقط بدون أي مسميات) -->
+        <section class="mockup-showcase">
+            <h2><i class="fas fa-images"></i> تطبيقات الشعار (موك اب)</h2>
+            <div class="mockup-grid">
+                <div class="mockup-frame">
+                    <img src="moc.jpg" alt="mockup" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-img" style="display: none; min-height: 160px;">moc.jpg</div>
+                </div>
+                <div class="mockup-frame">
+                    <img src="moc1.jpg" alt="mockup1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-img" style="display: none; min-height: 160px;">moc1.jpg</div>
+                </div>
+                <div class="mockup-frame">
+                    <img src="moc2.jpg" alt="mockup2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-img" style="display: none; min-height: 160px;">moc2.jpg</div>
+                </div>
+                <div class="mockup-frame">
+                    <img src="moc3.jpg" alt="mockup3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-img" style="display: none; min-height: 160px;">moc3.jpg</div>
+                </div>
+                <div class="mockup-frame">
+                    <img src="moc4.jpg" alt="mockup4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-img" style="display: none; min-height: 160px;">moc4.jpg</div>
+                </div>
+                <div class="mockup-frame">
+                    <img src="moc5.jpg" alt="mockup5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="fallback-img" style="display: none; min-height: 160px;">moc5.jpg</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفوتر الأسود مع بيانات التواصل -->
+        <footer>
+            <div class="footer-logo">
+                <img src="sho.png" alt="sho company" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="fallback-img" style="display: none; width: 80px; height: 80px; border-radius: 20px;">sho.png</div>
+                <div class="footer-info">
+                    <p><i class="fas fa-phone-alt"></i> <span class="ltr">+966 56 978 4323</span></p>
+                    <p><i class="fab fa-whatsapp"></i> <span class="ltr">+966 56 978 4323</span></p>
+                    <p><i class="fas fa-envelope"></i> Info@shadowdesigner.net</p>
+                    <p><i class="fas fa-map-marker-alt"></i> المملكة العربية السعودية، الرياض، حي الروضة، شارع عبادة بن الصامت</p>
+                </div>
+            </div>
+            <div class="footer-btn">
+                <a href="https://shadowdesigner.net/" target="_blank">من تصميم SHADOWDESIGN <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            const imgs = document.querySelectorAll('img');
+            imgs.forEach(img => {
+                img.addEventListener('error', function(e) {
+                    this.style.display = 'none';
+                    const fallback = this.nextElementSibling;
+                    if (fallback && fallback.classList.contains('fallback-img')) {
+                        fallback.style.display = 'flex';
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
